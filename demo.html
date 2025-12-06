@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive waste detection demo - Upload images or use camera to detect and categorize waste materials using AI">
+    <title>SmartSort AI - Live Detection Demo</title>
+    <link rel="stylesheet" href="demo-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span class="logo-text">SmartSort<span class="logo-accent">AI</span></span>
+            </div>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">Live Waste Detection <span class="gradient-text">Demo</span></h1>
+            <p class="demo-description">Upload an image or use your camera to detect and categorize waste materials in
+                real-time</p>
+        </div>
+
+        <div class="demo-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📸</div>
+                    <h3>Upload Image or Use Camera</h3>
+                    <p>Drag & drop an image here, or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-buttons">
+                        <button class="btn btn-primary" id="uploadBtn">
+                            <span>📁 Choose Image</span>
+                        </button>
+                        <button class="btn btn-secondary" id="cameraBtn">
+                            <span>📷 Use Camera</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Camera View (Hidden by default) -->
+                <div class="camera-view" id="cameraView" style="display: none;">
+                    <video id="videoElement" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div class="camera-controls">
+                        <button class="btn btn-primary" id="captureBtn">
+                            <span>📸 Capture Photo</span>
+                        </button>
+                        <button class="btn btn-secondary" id="closeCameraBtn">
+                            <span>✕ Close Camera</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h3>Uploaded Image</h3>
+                    <div class="image-preview">
+                        <img id="previewImage" alt="Preview">
+                        <div class="detection-overlay" id="detectionOverlay"></div>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="analyzeBtn">
+                        <span>🔍 Analyze Image</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h2>Detection Results</h2>
+                    <div class="status-badge" id="statusBadge">Ready</div>
+                </div>
+
+                <div class="results-placeholder" id="resultsPlaceholder">
+                    <div class="placeholder-icon">🤖</div>
+                    <p>Upload an image to see detection results</p>
+                </div>
+
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <!-- Processing Animation -->
+                    <div class="processing-animation" id="processingAnimation" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing image with AI...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Detection Results -->
+                    <div class="detection-results" id="detectionResults" style="display: none;">
+                        <div class="summary-stats">
+                            <div class="stat-card">
+                                <div class="stat-label">Items Detected</div>
+                                <div class="stat-value" id="itemsDetected">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Avg Confidence</div>
+                                <div class="stat-value" id="avgConfidence">0%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Processing Time</div>
+                                <div class="stat-value" id="processingTime">0ms</div>
+                            </div>
+                        </div>
+
+                        <div class="detected-items" id="detectedItems"></div>
+
+                        <div class="category-breakdown">
+                            <h3>Material Distribution</h3>
+                            <div class="category-chart" id="categoryChart"></div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="downloadBtn">
+                                <span>💾 Download Report</span>
+                            </button>
+                            <button class="btn btn-secondary" id="resetBtn">
+                                <span>🔄 Analyze Another</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="demo-script.js"></script>
+</body>
+
+</html>
